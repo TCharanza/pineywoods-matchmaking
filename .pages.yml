@@ -1,0 +1,37 @@
+media:
+  input: images/uploads
+  output: /images/uploads
+
+content:
+  - name: blog
+    label: Blog Posts
+    type: collection
+    path: posts
+    filename: "{year}-{month}-{day}-{slug}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+      - name: date
+        label: Publish Date
+        type: date
+      - name: summary
+        label: Short Summary
+        type: text
+      - name: body
+        label: Body
+        type: rich-text
+
+  - name: post_list
+    label: Published Post List
+    type: file
+    path: posts/index.json
+    fields:
+      - name: posts
+        label: Posts
+        type: object
+        list: true
+        fields:
+          - name: file
+            label: File Name (e.g. 2026-12-03-first-post.md)
+            type: string
