@@ -1,0 +1,1451 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pineywoods Matchmaking | Local Matchmaking in Palestine &amp; East Texas</title>
+
+  <!-- Google Fonts: Inter for crisp UI/body and Playfair Display for warm editorial headings -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            pine: {
+              900: '#1B3022',
+              800: '#243F2D',
+              700: '#2F4F3A',
+              100: '#E8EFEA',
+            },
+            sand: {
+              50: '#FAF7F2',
+              100: '#F3EDE2',
+              200: '#E6DDD0',
+            },
+            clay: {
+              600: '#A65638',
+              700: '#8C442A',
+              100: '#F7EAE4',
+            },
+            ink: {
+              900: '#1F2421',
+              700: '#424A45',
+              500: '#68736C',
+            },
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(27, 48, 34, 0.08)',
+            card: '0 4px 20px -2px rgba(31, 36, 33, 0.05)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Editorial & Form Refinement Styles -->
+  <style>
+    body {
+      background-color: #FAF7F2;
+      color: #1F2421;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* Subtle organic pineywoods texture accent */
+    .hero-panel {
+      background:
+        radial-gradient(circle at 88% 18%, rgba(166, 86, 56, 0.11), transparent 42%),
+        radial-gradient(circle at 12% 85%, rgba(47, 79, 58, 0.10), transparent 45%),
+        linear-gradient(180deg, #FAF7F2 0%, #F3EDE2 100%);
+    }
+
+    /* Gentle, subtle floating motion for Cupid illustration */
+    @keyframes cupidFloat {
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-5px);
+      }
+    }
+
+    @keyframes wingFlutter {
+      0%, 100% {
+        transform: rotate(0deg);
+      }
+      50% {
+        transform: rotate(-3.5deg);
+      }
+    }
+
+    .cupid-float {
+      animation: cupidFloat 5.5s ease-in-out infinite;
+    }
+
+    .cupid-wing-left {
+      transform-origin: 46px 46px;
+      animation: wingFlutter 3.2s ease-in-out infinite;
+    }
+
+    .cupid-wing-right {
+      transform-origin: 74px 46px;
+      animation: wingFlutter 3.2s ease-in-out infinite reverse;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cupid-float,
+      .cupid-wing-left,
+      .cupid-wing-right {
+        animation: none;
+      }
+    }
+
+    /* Custom focus ring for high legibility */
+    .form-field:focus {
+      outline: none;
+      border-color: #2F4F3A;
+      box-shadow: 0 0 0 3px rgba(47, 79, 58, 0.14);
+    }
+
+    .form-field.field-error {
+      border-color: #B91C1C;
+      background-color: #FEF2F2;
+    }
+  </style>
+</head>
+
+<body class="bg-sand-50 text-ink-900 selection:bg-pine-800 selection:text-sand-50">
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-sand-50/95 backdrop-blur border-b border-sand-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-pine-700">
+        <!-- Inline SVG Pine & Heart Emblem -->
+        <span class="w-9 h-9 rounded-xl bg-pine-800 text-sand-50 flex items-center justify-center shrink-0 shadow-sm">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3L6.5 11H10l-4 6h12l-4-6h3.5L12 3z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 17v4" />
+          </svg>
+        </span>
+        <div>
+          <span class="block font-editorial font-semibold text-lg sm:text-xl leading-tight text-pine-900">
+            Pineywoods Matchmaking
+          </span>
+          <span class="block text-[11px] font-medium tracking-wide uppercase text-ink-500">
+            Palestine &amp; East Texas
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-7 text-sm font-medium text-ink-700">
+        <a href="#why-local" class="hover:text-pine-800 transition-colors py-2">Why Local</a>
+        <a href="#how-it-works" class="hover:text-pine-800 transition-colors py-2">How It Works</a>
+        <a href="#who-this-is-for" class="hover:text-pine-800 transition-colors py-2">Who It’s For</a>
+        <a
+          href="#intake-form"
+          class="px-4 py-2.5 rounded-xl bg-pine-800 text-sand-50 hover:bg-pine-900 transition-colors shadow-sm"
+        >
+          Join Local Roster
+        </a>
+      </nav>
+
+      <!-- Mobile Quick CTA -->
+      <a
+        href="#intake-form"
+        class="md:hidden px-3.5 py-2 rounded-xl bg-pine-800 text-sand-50 text-xs sm:text-sm font-semibold hover:bg-pine-900 transition-colors shrink-0"
+      >
+        Get Matched
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Section -->
+    <section class="hero-panel border-b border-sand-200 pt-10 pb-14 sm:pt-16 sm:pb-20 lg:pt-20 lg:pb-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pine-100 text-pine-800 text-xs sm:text-sm font-medium">
+              <span class="w-2 h-2 rounded-full bg-clay-600" aria-hidden="true"></span>
+              <span>Private Matchmaking in Anderson County &amp; East Texas</span>
+            </div>
+
+            <h1 class="font-editorial text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-pine-900 leading-[1.15]">
+              Real Connections Across the Pineywoods—Without the App Burnout
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink-700 leading-relaxed max-w-2xl">
+              Personalized, private matchmaking for genuine local singles in and around Palestine and East Texas who want a real relationship.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5 pt-2">
+              <a
+                href="#intake-form"
+                class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-clay-600 text-white font-semibold text-sm sm:text-base hover:bg-clay-700 transition-all shadow-soft"
+              >
+                Join the Local Singles Roster
+              </a>
+              <a
+                href="#intake-form"
+                data-prefill-note="I would like to schedule a free intro call to learn more about Pineywoods Matchmaking."
+                class="intro-call-trigger inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white text-pine-900 border border-sand-200 font-semibold text-sm sm:text-base hover:border-pine-700 hover:bg-sand-100 transition-all"
+              >
+                Book a Free Intro Call
+              </a>
+            </div>
+
+            <p class="text-xs sm:text-sm text-ink-500 pt-1">
+              Free to join the local roster &bull; Discreet &amp; never posted on public swipe feeds
+            </p>
+          </div>
+
+          <!-- Editorial Local Promise Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-sand-200 shadow-soft space-y-6">
+              <div class="flex items-start justify-between gap-4 border-b border-sand-100 pb-5">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-wider text-clay-600">
+                    The Pineywoods Standard
+                  </p>
+                  <h2 class="font-editorial text-2xl font-semibold text-pine-900 mt-1">
+                    Thoughtful Introductions, Right Near Home
+                  </h2>
+                </div>
+
+                <!-- Illustrated Cupid SVG Emblem -->
+                <div
+                  class="cupid-float w-20 h-20 rounded-2xl bg-sand-50 border border-sand-200 flex items-center justify-center shrink-0 shadow-sm"
+                  role="img"
+                  aria-label="Illustrated Cupid holding a bow and heart"
+                >
+                  <svg class="w-16 h-16 overflow-visible" viewBox="0 0 120 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Soft pine & terracotta aura -->
+                    <circle cx="60" cy="52" r="34" fill="#E8EFEA" opacity="0.65" />
+
+                    <!-- Left Wing -->
+                    <g class="cupid-wing-left">
+                      <path
+                        d="M46 45C36 33 22 33 17 41C24 43 29 45 20 49C27 51 34 51 46 48Z"
+                        fill="#FAF7F2"
+                        stroke="#243F2D"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                    </g>
+
+                    <!-- Right Wing -->
+                    <g class="cupid-wing-right">
+                      <path
+                        d="M74 45C84 33 98 33 103 41C96 43 91 45 100 49C93 51 86 51 74 48Z"
+                        fill="#FAF7F2"
+                        stroke="#243F2D"
+                        stroke-width="2"
+                        stroke-linejoin="round"
+                      />
+                    </g>
+
+                    <!-- Cupid Curls & Head -->
+                    <path
+                      d="M52 24C52 19.5 56 17 60 17C64 17 68 19.5 68 24"
+                      stroke="#A65638"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+                    <circle
+                      cx="60"
+                      cy="28"
+                      r="9.5"
+                      fill="#F7EAE4"
+                      stroke="#243F2D"
+                      stroke-width="2"
+                    />
+                    <!-- Friendly Eyes & Rosy Cheeks -->
+                    <circle cx="57" cy="28" r="1.2" fill="#1F2421" />
+                    <circle cx="63" cy="28" r="1.2" fill="#1F2421" />
+                    <circle cx="55" cy="30.5" r="1.6" fill="#A65638" opacity="0.35" />
+                    <circle cx="65" cy="30.5" r="1.6" fill="#A65638" opacity="0.35" />
+                    <path
+                      d="M58 32C59.3 33.4 60.7 33.4 62 32"
+                      stroke="#8C442A"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                    />
+
+                    <!-- Tunic / Torso -->
+                    <path
+                      d="M53 38H67L69 54H51L53 38Z"
+                      fill="#2F4F3A"
+                      stroke="#243F2D"
+                      stroke-width="2"
+                      stroke-linejoin="round"
+                    />
+
+                    <!-- Little Legs -->
+                    <path
+                      d="M55 54L52 66M65 54L68 66"
+                      stroke="#243F2D"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                    />
+
+                    <!-- Bow Held Out to the Right -->
+                    <path
+                      d="M74 34C86 41 86 59 74 66"
+                      stroke="#A65638"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                    />
+                    <line
+                      x1="74"
+                      y1="34"
+                      x2="74"
+                      y2="66"
+                      stroke="#68736C"
+                      stroke-width="1.2"
+                      stroke-dasharray="2 2"
+                    />
+
+                    <!-- Arrow & Heart Accent -->
+                    <line
+                      x1="65"
+                      y1="50"
+                      x2="94"
+                      y2="50"
+                      stroke="#243F2D"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M96 47.5C96 45.8 98.2 44.8 99.5 46.2C100.8 44.8 103 45.8 103 47.5C103 49.8 99.5 52 99.5 52C99.5 52 96 49.8 96 47.5Z"
+                      fill="#A65638"
+                    />
+                  </svg>
+                </div>
+              </div>
+
+              <ul class="space-y-4 text-sm sm:text-base text-ink-700">
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-pine-100 text-pine-800 flex items-center justify-center shrink-0 text-xs font-bold">
+                    &#10003;
+                  </span>
+                  <span>No endless swiping, ghosting, or guessing who is actually single locally.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-pine-100 text-pine-800 flex items-center justify-center shrink-0 text-xs font-bold">
+                    &#10003;
+                  </span>
+                  <span>Personally reviewed profiles from Palestine and neighboring East Texas towns.</span>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="mt-1 w-5 h-5 rounded-full bg-pine-100 text-pine-800 flex items-center justify-center shrink-0 text-xs font-bold">
+                    &#10003;
+                  </span>
+                  <span>Clear relationship intentions shared upfront before you ever meet.</span>
+                </li>
+              </ul>
+
+              <div class="bg-sand-50 rounded-2xl p-4 border border-sand-200 text-xs sm:text-sm text-ink-700">
+                <strong class="text-pine-900">Serving local singles:</strong> Palestine, Elkhart, Frankston, Crockett, Jacksonville, Athens, and surrounding East Texas communities.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Local Matchmaking Works Better -->
+    <section id="why-local" class="py-14 sm:py-20 bg-sand-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-clay-600">
+            Why Local Matchmaking Works Better
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-pine-900 mt-2 leading-tight">
+            Dating apps reward endless swiping, not real compatibility.
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-ink-700 leading-relaxed">
+            When you live in a smaller town or tight-knit area, running into people naturally—or knowing who is genuinely single and looking for something real—can be tough.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10">
+          <!-- Benefit 1 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-sand-200 shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-pine-100 text-pine-800 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Local focus
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              Singles from Palestine and surrounding East Texas communities who actually live close enough to build a real life together.
+            </p>
+          </article>
+
+          <!-- Benefit 2 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-sand-200 shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-clay-100 text-clay-700 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Vetted, intentional introductions
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              Every person on the roster shares what they are looking for upfront, so you skip guesswork and mismatched intentions.
+            </p>
+          </article>
+
+          <!-- Benefit 3 -->
+          <article class="bg-white rounded-2xl p-6 sm:p-7 border border-sand-200 shadow-card flex flex-col">
+            <div class="w-11 h-11 rounded-xl bg-pine-100 text-pine-800 flex items-center justify-center mb-5">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+              </svg>
+            </div>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Privacy and discretion
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              Your profile is never broadcast on a public swipe feed. Introductions happen thoughtfully and privately.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how-it-works" class="py-14 sm:py-20 bg-sand-100 border-y border-sand-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-pine-700">
+            How It Works
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-pine-900 mt-2">
+            Three Simple Steps to a Thoughtful Introduction
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-10">
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand-200 shadow-card relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pine-800 text-sand-50 font-semibold text-sm mb-5">
+              1
+            </span>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Fill out the intake form
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              Share your background, lifestyle, and relationship goals in a few minutes.
+            </p>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand-200 shadow-card relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pine-800 text-sand-50 font-semibold text-sm mb-5">
+              2
+            </span>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Have a quick intro chat
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              We review your preferences, answer questions, and make sure we understand what matters most to you.
+            </p>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-8 border border-sand-200 shadow-card relative">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-pine-800 text-sand-50 font-semibold text-sm mb-5">
+              3
+            </span>
+            <h3 class="font-editorial text-xl font-semibold text-pine-900">
+              Get thoughtful introductions
+            </h3>
+            <p class="mt-2.5 text-sm sm:text-base text-ink-700 leading-relaxed">
+              When a strong local match comes up, we connect you directly—no awkward cold approaches.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Who This Is For -->
+    <section id="who-this-is-for" class="py-14 sm:py-20 bg-sand-50">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-pine-900 text-sand-50 rounded-3xl p-7 sm:p-10 lg:p-12 shadow-soft">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-5 space-y-3">
+              <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-sand-200">
+                Who This Is For
+              </p>
+              <h2 class="font-editorial text-2xl sm:text-4xl font-bold leading-tight text-white">
+                Built for Locals Ready for Something Real
+              </h2>
+              <p class="text-sm sm:text-base text-pine-100 leading-relaxed">
+                Whether you have lived in East Texas your whole life or recently put down roots nearby, you deserve an intentional way to meet someone genuine.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 space-y-4">
+              <div class="bg-pine-800/80 border border-pine-700 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-clay-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  &bull;
+                </span>
+                <p class="text-sm sm:text-base text-sand-50 leading-relaxed">
+                  Local singles ready for a committed, real-world relationship rather than casual hookups.
+                </p>
+              </div>
+
+              <div class="bg-pine-800/80 border border-pine-700 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-clay-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  &bull;
+                </span>
+                <p class="text-sm sm:text-base text-sand-50 leading-relaxed">
+                  Busy working folks, parents, and community members tired of dating apps.
+                </p>
+              </div>
+
+              <div class="bg-pine-800/80 border border-pine-700 rounded-2xl p-4 sm:p-5 flex items-start gap-3.5">
+                <span class="mt-0.5 w-6 h-6 rounded-full bg-clay-600 text-white flex items-center justify-center text-xs font-bold shrink-0">
+                  &bull;
+                </span>
+                <p class="text-sm sm:text-base text-sand-50 leading-relaxed">
+                  People who value honesty, kindness, shared values, and nearby roots.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA & Local Singles Intake Form -->
+    <section id="intake-form" class="py-14 sm:py-20 bg-sand-100/80 border-t border-sand-200">
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Bottom CTA Header -->
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider text-clay-600">
+            Local Singles Intake Form
+          </p>
+          <h2 class="font-editorial text-2xl sm:text-4xl font-bold text-pine-900 mt-2">
+            Ready to see who is out there locally?
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-ink-700 leading-relaxed">
+            Completing the intake form is free and puts you in consideration for upcoming local introductions and mixers.
+          </p>
+          <div class="mt-5">
+            <a
+              href="#intake-form-card"
+              class="inline-flex items-center justify-center px-6 py-3 rounded-xl bg-pine-800 text-sand-50 font-semibold text-sm hover:bg-pine-900 transition-colors"
+            >
+              Get Matched Locally
+            </a>
+          </div>
+        </div>
+
+        <!-- Form / Confirmation Container -->
+        <div id="intake-form-card" class="bg-white rounded-3xl p-6 sm:p-10 border border-sand-200 shadow-soft">
+          <!-- Validation Summary Banner (Hidden unless validation fails) -->
+          <div
+            id="form-error-banner"
+            role="alert"
+            aria-live="assertive"
+            class="hidden mb-8 rounded-2xl bg-red-50 border border-red-200 p-4 sm:p-5 text-red-900"
+          >
+            <div class="flex items-start gap-3">
+              <svg class="w-5 h-5 text-red-700 shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+              </svg>
+              <div>
+                <h3 class="font-semibold text-sm sm:text-base">Please check the highlighted fields below</h3>
+                <p id="form-error-summary" class="text-xs sm:text-sm text-red-800 mt-1">
+                  A few required details are missing or need attention before submitting your profile.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <form id="singles-intake-form" novalidate class="space-y-10">
+            <!-- SECTION 1: Basic Contact & Location -->
+            <fieldset class="space-y-5">
+              <div class="border-b border-sand-200 pb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-clay-600">Section 1</span>
+                <legend class="font-editorial text-xl sm:text-2xl font-semibold text-pine-900 mt-0.5">
+                  Basic Contact &amp; Location
+                </legend>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Full Name (Required) -->
+                <div>
+                  <label for="fullName" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Full Name <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    required
+                    autocomplete="name"
+                    placeholder="e.g., Hannah Miller"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                  <p data-error-for="fullName" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Preferred Name / Nickname (Optional) -->
+                <div>
+                  <label for="preferredName" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Preferred Name / Nickname <span class="text-ink-500 font-normal">(Optional)</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="preferredName"
+                    name="preferredName"
+                    autocomplete="nickname"
+                    placeholder="What should we call you?"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Age (Required) -->
+                <div>
+                  <label for="age" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Age <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="age"
+                    name="age"
+                    min="18"
+                    max="99"
+                    required
+                    placeholder="e.g., 34"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                  <p data-error-for="age" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Gender (Required) -->
+                <div>
+                  <label for="gender" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Gender <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="gender"
+                    name="gender"
+                    required
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900"
+                  >
+                    <option value="">Select gender</option>
+                    <option value="Woman">Woman</option>
+                    <option value="Man">Man</option>
+                    <option value="Non-binary">Non-binary</option>
+                    <option value="Prefer to self-describe">Prefer to self-describe</option>
+                  </select>
+                  <p data-error-for="gender" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- City / Town & County (Required) -->
+                <div>
+                  <label for="cityCounty" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    City / Town &amp; County <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="cityCounty"
+                    name="cityCounty"
+                    required
+                    placeholder="e.g., Palestine, Anderson County"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                  <p data-error-for="cityCounty" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Travel Distance (Required) -->
+                <div>
+                  <label for="travelDistance" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    How Far Are You Willing to Travel or Date? <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="travelDistance"
+                    name="travelDistance"
+                    required
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900"
+                  >
+                    <option value="">Select travel comfort</option>
+                    <option value="Within my town">Within my town</option>
+                    <option value="Within 30 minutes">Within 30 minutes</option>
+                    <option value="Within 1 hour">Within 1 hour</option>
+                    <option value="Open to East Texas">Open to East Texas</option>
+                  </select>
+                  <p data-error-for="travelDistance" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <!-- Best Phone Number (Required) -->
+                <div>
+                  <label for="phone" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Best Phone Number <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    required
+                    autocomplete="tel"
+                    placeholder="(903) 555-0148"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                  <p data-error-for="phone" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Email Address (Required) -->
+                <div>
+                  <label for="email" class="block text-sm font-medium text-ink-900 mb-1.5">
+                    Email Address <span class="text-clay-600" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                    placeholder="you@example.com"
+                    class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                  />
+                  <p data-error-for="email" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+              </div>
+
+              <!-- Preferred Contact Method (Checkbox - Required) -->
+              <div>
+                <span class="block text-sm font-medium text-ink-900 mb-2">
+                  Preferred Contact Method <span class="text-clay-600" aria-hidden="true">*</span>
+                </span>
+                <div class="flex flex-wrap gap-3">
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="contactMethod" value="Text/SMS" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Text/SMS</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="contactMethod" value="Phone Call" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Phone Call</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="contactMethod" value="Email" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Email</span>
+                  </label>
+                </div>
+                <p data-error-for="contactMethod" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 2: Relationship Goals & Basics -->
+            <fieldset class="space-y-5">
+              <div class="border-b border-sand-200 pb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-clay-600">Section 2</span>
+                <legend class="font-editorial text-xl sm:text-2xl font-semibold text-pine-900 mt-0.5">
+                  Relationship Goals &amp; Basics
+                </legend>
+              </div>
+
+              <!-- What Are You Looking For? (Radio - Required) -->
+              <div>
+                <span class="block text-sm font-medium text-ink-900 mb-2">
+                  What Are You Looking For? <span class="text-clay-600" aria-hidden="true">*</span>
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                  <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="radio" name="lookingFor" value="Long-term relationship / marriage" class="mt-0.5 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Long-term relationship / marriage</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="radio" name="lookingFor" value="Intentional dating leading to commitment" class="mt-0.5 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Intentional dating leading to commitment</span>
+                  </label>
+                  <label class="flex items-start gap-2.5 p-3.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="radio" name="lookingFor" value="Open to seeing where things go" class="mt-0.5 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Open to seeing where things go</span>
+                  </label>
+                </div>
+                <p data-error-for="lookingFor" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- Current Relationship Status (Dropdown - Required) -->
+              <div>
+                <label for="relationshipStatus" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Current Relationship Status <span class="text-clay-600" aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="relationshipStatus"
+                  name="relationshipStatus"
+                  required
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900"
+                >
+                  <option value="">Select relationship status</option>
+                  <option value="Single — never married">Single — never married</option>
+                  <option value="Divorced">Divorced</option>
+                  <option value="Widowed">Widowed</option>
+                  <option value="Separated — legally or in process">Separated — legally or in process</option>
+                </select>
+                <p data-error-for="relationshipStatus" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Do You Have Children? (Radio - Required) -->
+                <div>
+                  <span class="block text-sm font-medium text-ink-900 mb-2">
+                    Do You Have Children? <span class="text-clay-600" aria-hidden="true">*</span>
+                  </span>
+                  <div class="space-y-2.5">
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="hasChildren" value="No" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>No</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="hasChildren" value="Yes — living at home" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>Yes — living at home</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="hasChildren" value="Yes — adult / not living at home" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>Yes — adult / not living at home</span>
+                    </label>
+                  </div>
+                  <p data-error-for="hasChildren" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+
+                <!-- Do You Want More Children? (Radio - Required) -->
+                <div>
+                  <span class="block text-sm font-medium text-ink-900 mb-2">
+                    Do You Want More Children? <span class="text-clay-600" aria-hidden="true">*</span>
+                  </span>
+                  <div class="space-y-2.5">
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="wantsChildren" value="Yes" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>Yes</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="wantsChildren" value="No" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>No</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-3 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                      <input type="radio" name="wantsChildren" value="Open / Undecided" class="text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                      <span>Open / Undecided</span>
+                    </label>
+                  </div>
+                  <p data-error-for="wantsChildren" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 3: Lifestyle & Personality -->
+            <fieldset class="space-y-5">
+              <div class="border-b border-sand-200 pb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-clay-600">Section 3</span>
+                <legend class="font-editorial text-xl sm:text-2xl font-semibold text-pine-900 mt-0.5">
+                  Lifestyle &amp; Personality
+                </legend>
+              </div>
+
+              <!-- Typical Weekend (Textarea - Required) -->
+              <div>
+                <label for="weekend" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  What Does a Typical Weekend Look Like for You? <span class="text-clay-600" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="weekend"
+                  name="weekend"
+                  rows="3"
+                  required
+                  placeholder="Morning coffee on the porch, fishing or walking trails, family dinners, catching up on projects..."
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                ></textarea>
+                <p data-error-for="weekend" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- Work / Career or Daily Routine (Optional) -->
+              <div>
+                <label for="workRoutine" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Work / Career or Daily Routine <span class="text-ink-500 font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  id="workRoutine"
+                  name="workRoutine"
+                  placeholder="e.g., Healthcare, trades, small business, education, or daily schedule"
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                />
+              </div>
+
+              <!-- Top Interests, Hobbies, or Values (Textarea - Required) -->
+              <div>
+                <label for="interestsValues" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Top Interests, Hobbies, or Values <span class="text-clay-600" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="interestsValues"
+                  name="interestsValues"
+                  rows="3"
+                  required
+                  placeholder="e.g., outdoor life, faith, family, quiet nights in, music, cooking"
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                ></textarea>
+                <p data-error-for="interestsValues" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- What Matters Most in a Partner? (Textarea - Required) -->
+              <div>
+                <label for="mattersMost" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  What Matters Most in a Partner? <span class="text-clay-600" aria-hidden="true">*</span>
+                </label>
+                <textarea
+                  id="mattersMost"
+                  name="mattersMost"
+                  rows="3"
+                  required
+                  placeholder="Reliability, warmth, good communication, shared faith or life goals, sense of humor..."
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                ></textarea>
+                <p data-error-for="mattersMost" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- Any Dealbreakers or Must-Knows? (Textarea - Optional) -->
+              <div>
+                <label for="dealbreakers" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Any Dealbreakers or Must-Knows? <span class="text-ink-500 font-normal">(Optional)</span>
+                </label>
+                <textarea
+                  id="dealbreakers"
+                  name="dealbreakers"
+                  rows="2"
+                  placeholder="Anything helpful for us to keep in mind early on"
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 4: Matching Preferences -->
+            <fieldset class="space-y-5">
+              <div class="border-b border-sand-200 pb-3">
+                <span class="text-xs font-semibold uppercase tracking-wider text-clay-600">Section 4</span>
+                <legend class="font-editorial text-xl sm:text-2xl font-semibold text-pine-900 mt-0.5">
+                  Matching Preferences
+                </legend>
+              </div>
+
+              <!-- Who Would You Like to Be Introduced To? (Checkbox - Required) -->
+              <div>
+                <span class="block text-sm font-medium text-ink-900 mb-2">
+                  Who Would You Like to Be Introduced To? <span class="text-clay-600" aria-hidden="true">*</span>
+                </span>
+                <div class="flex flex-wrap gap-3">
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="interestedIn" value="Men" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Men</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="interestedIn" value="Women" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Women</span>
+                  </label>
+                  <label class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border border-sand-200 bg-sand-50/60 cursor-pointer hover:border-pine-700 transition-colors text-sm text-ink-900">
+                    <input type="checkbox" name="interestedIn" value="Non-binary people" class="rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4" />
+                    <span>Non-binary people</span>
+                  </label>
+                </div>
+                <p data-error-for="interestedIn" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- Preferred Age Range (Min Age - Max Age - Required) -->
+              <div>
+                <span class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Preferred Age Range <span class="text-clay-600" aria-hidden="true">*</span>
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="minAge" class="block text-xs font-medium text-ink-700 mb-1">
+                      Minimum Age
+                    </label>
+                    <input
+                      type="number"
+                      id="minAge"
+                      name="minAge"
+                      min="18"
+                      max="99"
+                      required
+                      placeholder="Min age (e.g., 28)"
+                      class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                    />
+                    <p data-error-for="minAge" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                  </div>
+                  <div>
+                    <label for="maxAge" class="block text-xs font-medium text-ink-700 mb-1">
+                      Maximum Age
+                    </label>
+                    <input
+                      type="number"
+                      id="maxAge"
+                      name="maxAge"
+                      min="18"
+                      max="99"
+                      required
+                      placeholder="Max age (e.g., 42)"
+                      class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                    />
+                    <p data-error-for="maxAge" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Anything Else You Want Me to Know? (Textarea - Optional) -->
+              <div>
+                <label for="additionalNotes" class="block text-sm font-medium text-ink-900 mb-1.5">
+                  Anything Else You Want Me to Know? <span class="text-ink-500 font-normal">(Optional)</span>
+                </label>
+                <textarea
+                  id="additionalNotes"
+                  name="additionalNotes"
+                  rows="3"
+                  placeholder="Best times to call or text, questions you have, or anything else helpful"
+                  class="form-field w-full rounded-xl border border-sand-200 bg-sand-50/60 px-4 py-3 text-sm sm:text-base text-ink-900 placeholder:text-ink-500/70"
+                ></textarea>
+              </div>
+            </fieldset>
+
+            <!-- SECTION 5: Consent & Privacy -->
+            <fieldset class="space-y-4 pt-2 border-t border-sand-200">
+              <legend class="sr-only">Consent &amp; Privacy</legend>
+
+              <!-- Required Consent Checkbox -->
+              <div>
+                <label class="flex items-start gap-3 p-4 rounded-2xl bg-sand-50 border border-sand-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    id="consentSingle"
+                    name="consentSingle"
+                    required
+                    class="mt-1 rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4 shrink-0"
+                  />
+                  <span class="text-sm text-ink-900 leading-relaxed">
+                    I confirm I am single and voluntarily submitting my information to be contacted about matchmaking opportunities, introductions, or local events. <span class="text-clay-600 font-semibold" aria-hidden="true">*</span>
+                  </span>
+                </label>
+                <p data-error-for="consentSingle" class="hidden mt-1.5 text-xs text-red-700 font-medium"></p>
+              </div>
+
+              <!-- Optional Updates Checkbox -->
+              <div>
+                <label class="flex items-start gap-3 p-4 rounded-2xl bg-sand-50/60 border border-sand-200 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    id="updatesOptIn"
+                    name="updatesOptIn"
+                    class="mt-1 rounded border-sand-200 text-pine-800 focus:ring-pine-700 w-4 h-4 shrink-0"
+                  />
+                  <span class="text-sm text-ink-700 leading-relaxed">
+                    Send me occasional updates about local singles mixers and matchmaking openings. <span class="text-ink-500">(Optional)</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Submit Button -->
+            <div class="pt-2">
+              <button
+                type="submit"
+                class="w-full sm:w-auto min-w-[220px] inline-flex items-center justify-center px-8 py-4 rounded-xl bg-clay-600 text-white font-semibold text-base hover:bg-clay-700 transition-all shadow-soft cursor-pointer"
+              >
+                Submit My Profile
+              </button>
+            </div>
+          </form>
+
+          <!-- Confirmation State (Shown after valid submission) -->
+          <div id="form-confirmation" class="hidden text-center py-8 sm:py-12 px-2 sm:px-6 space-y-5">
+            <div class="w-14 h-14 rounded-2xl bg-pine-100 text-pine-800 flex items-center justify-center mx-auto">
+              <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+            </div>
+
+            <div class="space-y-2 max-w-xl mx-auto">
+              <p class="text-xs font-semibold uppercase tracking-wider text-clay-600">
+                Profile Received
+              </p>
+              <h3 id="confirmation-heading" class="font-editorial text-2xl sm:text-3xl font-bold text-pine-900">
+                Thanks for reaching out!
+              </h3>
+              <p class="text-sm sm:text-base text-ink-700 leading-relaxed">
+                We review every submission personally and will text or call within 2–3 business days.
+              </p>
+            </div>
+
+            <div id="confirmation-summary" class="max-w-lg mx-auto text-left bg-sand-50 border border-sand-200 rounded-2xl p-5 text-xs sm:text-sm text-ink-700 space-y-1.5">
+              <!-- Populated dynamically via JS -->
+            </div>
+
+            <div class="pt-2">
+              <button
+                type="button"
+                id="reset-form-btn"
+                class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl border border-sand-200 bg-white text-pine-900 text-sm font-semibold hover:bg-sand-100 transition-colors cursor-pointer"
+              >
+                Submit Another Response
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-pine-900 text-sand-200 py-10 border-t border-pine-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-editorial text-lg font-semibold text-white">Pineywoods Matchmaking</p>
+        <p class="text-xs sm:text-sm text-pine-100/80 mt-0.5">
+          Private, thoughtful matchmaking for Palestine &amp; East Texas singles.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-5 text-xs sm:text-sm">
+        <a href="#why-local" class="hover:text-white transition-colors">Why Local</a>
+        <a href="#how-it-works" class="hover:text-white transition-colors">How It Works</a>
+        <a href="#intake-form" class="hover:text-white transition-colors">Intake Form</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Form Validation & Submission Logic -->
+  <script>
+    (function () {
+      const form = document.getElementById('singles-intake-form');
+      const errorBanner = document.getElementById('form-error-banner');
+      const errorSummary = document.getElementById('form-error-summary');
+      const confirmationBox = document.getElementById('form-confirmation');
+      const confirmationHeading = document.getElementById('confirmation-heading');
+      const confirmationSummary = document.getElementById('confirmation-summary');
+      const resetBtn = document.getElementById('reset-form-btn');
+      const introCallTriggers = document.querySelectorAll('.intro-call-trigger');
+
+      if (!form) return;
+
+      /**
+       * Helper to display or clear a field error message.
+       * @param {string} key - Matching data-error-for attribute
+       * @param {string} message - Error text to display, or empty string to clear
+       * @param {HTMLElement|null} inputEl - Optional input element to highlight
+       */
+      function setFieldError(key, message, inputEl) {
+        const errorEl = form.querySelector(`[data-error-for="${key}"]`);
+        if (errorEl) {
+          if (message) {
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+          } else {
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+          }
+        }
+        if (inputEl && inputEl.classList.contains('form-field')) {
+          if (message) {
+            inputEl.classList.add('field-error');
+            inputEl.setAttribute('aria-invalid', 'true');
+          } else {
+            inputEl.classList.remove('field-error');
+            inputEl.removeAttribute('aria-invalid');
+          }
+        }
+      }
+
+      /**
+       * Clears all validation states across the form.
+       */
+      function clearAllErrors() {
+        errorBanner.classList.add('hidden');
+        form.querySelectorAll('[data-error-for]').forEach((el) => {
+          el.textContent = '';
+          el.classList.add('hidden');
+        });
+        form.querySelectorAll('.form-field').forEach((el) => {
+          el.classList.remove('field-error');
+          el.removeAttribute('aria-invalid');
+        });
+      }
+
+      /**
+       * Checks whether at least one checkbox or radio with a given name is checked.
+       * @param {string} name
+       * @returns {string[]}
+       */
+      function getCheckedValues(name) {
+        return Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map((el) => el.value);
+      }
+
+      /**
+       * Validates the entire intake form and returns an array of invalid field labels.
+       * @returns {string[]}
+       */
+      function validateForm() {
+        clearAllErrors();
+        const invalidLabels = [];
+
+        // Full Name
+        const fullNameInput = document.getElementById('fullName');
+        const fullNameVal = fullNameInput.value.trim();
+        if (!fullNameVal) {
+          setFieldError('fullName', 'Please enter your full name.', fullNameInput);
+          invalidLabels.push('Full Name');
+        }
+
+        // Age
+        const ageInput = document.getElementById('age');
+        const ageVal = Number(ageInput.value);
+        if (!ageInput.value || Number.isNaN(ageVal) || ageVal < 18 || ageVal > 99) {
+          setFieldError('age', 'Please enter a valid age between 18 and 99.', ageInput);
+          invalidLabels.push('Age');
+        }
+
+        // Gender
+        const genderInput = document.getElementById('gender');
+        if (!genderInput.value) {
+          setFieldError('gender', 'Please select your gender.', genderInput);
+          invalidLabels.push('Gender');
+        }
+
+        // City / Town & County
+        const cityInput = document.getElementById('cityCounty');
+        if (!cityInput.value.trim()) {
+          setFieldError('cityCounty', 'Please share your city or town and county.', cityInput);
+          invalidLabels.push('City / Town & County');
+        }
+
+        // Travel Distance
+        const travelInput = document.getElementById('travelDistance');
+        if (!travelInput.value) {
+          setFieldError('travelDistance', 'Please select how far you are willing to travel or date.', travelInput);
+          invalidLabels.push('Travel Comfort');
+        }
+
+        // Phone Number
+        const phoneInput = document.getElementById('phone');
+        const phoneDigits = phoneInput.value.replace(/\D/g, '');
+        if (!phoneInput.value.trim() || phoneDigits.length < 7) {
+          setFieldError('phone', 'Please enter a valid phone number.', phoneInput);
+          invalidLabels.push('Best Phone Number');
+        }
+
+        // Email Address
+        const emailInput = document.getElementById('email');
+        const emailVal = emailInput.value.trim();
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailVal || !emailPattern.test(emailVal)) {
+          setFieldError('email', 'Please enter a valid email address.', emailInput);
+          invalidLabels.push('Email Address');
+        }
+
+        // Preferred Contact Method (at least one checkbox)
+        const contactMethods = getCheckedValues('contactMethod');
+        if (contactMethods.length === 0) {
+          setFieldError('contactMethod', 'Please choose at least one preferred way to reach you.', null);
+          invalidLabels.push('Preferred Contact Method');
+        }
+
+        // Looking For (radio)
+        const lookingFor = getCheckedValues('lookingFor');
+        if (lookingFor.length === 0) {
+          setFieldError('lookingFor', 'Please select what you are looking for.', null);
+          invalidLabels.push('What Are You Looking For');
+        }
+
+        // Relationship Status
+        const statusInput = document.getElementById('relationshipStatus');
+        if (!statusInput.value) {
+          setFieldError('relationshipStatus', 'Please select your current relationship status.', statusInput);
+          invalidLabels.push('Current Relationship Status');
+        }
+
+        // Has Children (radio)
+        const hasChildren = getCheckedValues('hasChildren');
+        if (hasChildren.length === 0) {
+          setFieldError('hasChildren', 'Please let us know if you have children.', null);
+          invalidLabels.push('Do You Have Children');
+        }
+
+        // Wants More Children (radio)
+        const wantsChildren = getCheckedValues('wantsChildren');
+        if (wantsChildren.length === 0) {
+          setFieldError('wantsChildren', 'Please select your preference on having more children.', null);
+          invalidLabels.push('Do You Want More Children');
+        }
+
+        // Typical Weekend (textarea)
+        const weekendInput = document.getElementById('weekend');
+        if (!weekendInput.value.trim()) {
+          setFieldError('weekend', 'Please share a little about a typical weekend for you.', weekendInput);
+          invalidLabels.push('Typical Weekend');
+        }
+
+        // Interests & Values (textarea)
+        const interestsInput = document.getElementById('interestsValues');
+        if (!interestsInput.value.trim()) {
+          setFieldError('interestsValues', 'Please share a few top interests, hobbies, or values.', interestsInput);
+          invalidLabels.push('Interests, Hobbies, or Values');
+        }
+
+        // Matters Most in a Partner (textarea)
+        const mattersInput = document.getElementById('mattersMost');
+        if (!mattersInput.value.trim()) {
+          setFieldError('mattersMost', 'Please share what matters most to you in a partner.', mattersInput);
+          invalidLabels.push('What Matters Most in a Partner');
+        }
+
+        // Interested In (at least one checkbox)
+        const interestedIn = getCheckedValues('interestedIn');
+        if (interestedIn.length === 0) {
+          setFieldError('interestedIn', 'Please choose at least one option for who you would like to meet.', null);
+          invalidLabels.push('Who You Would Like to Be Introduced To');
+        }
+
+        // Preferred Age Range (Min & Max)
+        const minAgeInput = document.getElementById('minAge');
+        const maxAgeInput = document.getElementById('maxAge');
+        const minAgeVal = Number(minAgeInput.value);
+        const maxAgeVal = Number(maxAgeInput.value);
+
+        let ageRangeInvalid = false;
+        if (!minAgeInput.value || Number.isNaN(minAgeVal) || minAgeVal < 18 || minAgeVal > 99) {
+          setFieldError('minAge', 'Enter a valid minimum age (18+).', minAgeInput);
+          ageRangeInvalid = true;
+        }
+        if (!maxAgeInput.value || Number.isNaN(maxAgeVal) || maxAgeVal < 18 || maxAgeVal > 99) {
+          setFieldError('maxAge', 'Enter a valid maximum age.', maxAgeInput);
+          ageRangeInvalid = true;
+        }
+        if (!ageRangeInvalid && minAgeVal > maxAgeVal) {
+          setFieldError('maxAge', 'Maximum age should be equal to or greater than minimum age.', maxAgeInput);
+          ageRangeInvalid = true;
+        }
+        if (ageRangeInvalid) {
+          invalidLabels.push('Preferred Age Range');
+        }
+
+        // Consent Checkbox
+        const consentInput = document.getElementById('consentSingle');
+        if (!consentInput.checked) {
+          setFieldError('consentSingle', 'Please confirm you are single and voluntarily submitting your information.', null);
+          invalidLabels.push('Single & Contact Consent');
+        }
+
+        return invalidLabels;
+      }
+
+      // Clear individual field error as user edits
+      form.querySelectorAll('input, select, textarea').forEach((field) => {
+        const eventName = field.type === 'checkbox' || field.type === 'radio' || field.tagName === 'SELECT' ? 'change' : 'input';
+        field.addEventListener(eventName, () => {
+          const key = field.name;
+          setFieldError(key, '', field);
+          if (key === 'minAge' || key === 'maxAge') {
+            setFieldError('minAge', '', document.getElementById('minAge'));
+            setFieldError('maxAge', '', document.getElementById('maxAge'));
+          }
+        });
+      });
+
+      // Prefill optional notes if clicking "Book a Free Intro Call"
+      introCallTriggers.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const notesInput = document.getElementById('additionalNotes');
+          const noteText = btn.getAttribute('data-prefill-note');
+          if (notesInput && noteText && !notesInput.value.trim()) {
+            notesInput.value = noteText;
+          }
+        });
+      });
+
+      // Handle form submission
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        try {
+          const errors = validateForm();
+          if (errors.length > 0) {
+            errorBanner.classList.remove('hidden');
+            errorSummary.textContent = `Please review: ${errors.slice(0, 5).join(', ')}${errors.length > 5 ? ', and more.' : '.'}`;
+            const firstInvalid = form.querySelector('.field-error, [data-error-for]:not(.hidden)');
+            if (firstInvalid) {
+              firstInvalid.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+            return;
+          }
+
+          const displayName = (document.getElementById('preferredName').value.trim() || document.getElementById('fullName').value.trim());
+          const cityCounty = document.getElementById('cityCounty').value.trim();
+          const travelDistance = document.getElementById('travelDistance').value;
+          const contactMethods = getCheckedValues('contactMethod').join(', ');
+          const lookingFor = getCheckedValues('lookingFor')[0] || '';
+          const interestedIn = getCheckedValues('interestedIn').join(', ');
+          const minAge = document.getElementById('minAge').value;
+          const maxAge = document.getElementById('maxAge').value;
+
+          confirmationHeading.textContent = `Thanks for reaching out, ${displayName}!`;
+          confirmationSummary.innerHTML = `
+            <p><strong class="text-pine-900">Location &amp; Range:</strong> ${cityCounty} (${travelDistance})</p>
+            <p><strong class="text-pine-900">Looking For:</strong> ${lookingFor}</p>
+            <p><strong class="text-pine-900">Matching Preferences:</strong> ${interestedIn}, ages ${minAge}–${maxAge}</p>
+            <p><strong class="text-pine-900">Preferred Contact:</strong> ${contactMethods}</p>
+          `;
+
+          form.classList.add('hidden');
+          errorBanner.classList.add('hidden');
+          confirmationBox.classList.remove('hidden');
+          confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (err) {
+          errorBanner.classList.remove('hidden');
+          errorSummary.textContent = 'Something unexpected happened while submitting your form. Please try again.';
+        }
+      });
+
+      // Reset form to submit another response
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          form.reset();
+          clearAllErrors();
+          confirmationBox.classList.add('hidden');
+          form.classList.remove('hidden');
+          form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
