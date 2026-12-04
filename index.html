@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pineywoods Matchmaking | Personalized East Texas Matchmaking in Palestine, TX</title>
+  <meta name="description" content="Boutique, confidential matchmaking for East Texas singles in Palestine, Tyler, Longview, Athens, Jacksonville, Lufkin, and Nacogdoches. Real introductions—no endless swiping." />
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Custom East Texas Color Palette & Typography -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pine: {
+              DEFAULT: '#1E3A2F',
+              light: '#2A4F41',
+              dark: '#142720',
+            },
+            cream: {
+              DEFAULT: '#FBF8F3',
+              dark: '#F1EBE1',
+            },
+            terracotta: {
+              DEFAULT: '#C25E3E',
+              hover: '#A84D30',
+            },
+            sage: {
+              DEFAULT: '#6B8E78',
+              light: '#E7EFEA',
+            },
+            gold: {
+              DEFAULT: '#C69C6D',
+            }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base palette and accessible focus treatment */
+    body {
+      background-color: #FBF8F3;
+      color: #1E3A2F;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: #1E3A2F;
+      box-shadow: 0 0 0 3px rgba(30, 58, 47, 0.14);
+      background-color: #FFFFFF;
+    }
+    .pine-dot-grid {
+      background-image: radial-gradient(rgba(30, 58, 47, 0.12) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-terracotta/20 selection:text-pine">
+
+  <!-- =========================================================
+       STICKY NAVIGATION HEADER
+  ========================================================== -->
+  <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur-md border-b border-pine/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo & Name with Pineywoods Cupid Badge -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-12 h-12 rounded-2xl bg-pine text-cream flex items-center justify-center shadow-sm group-hover:bg-pine-light transition-colors p-1.5 border border-gold/30">
+            <!-- Pineywoods Cupid Header Badge SVG -->
+            <svg class="w-full h-full" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pineywoods Cupid emblem badge">
+              <!-- Soft Wing Plumes -->
+              <path d="M19 34C11 28 6 30 6 35C10 36 13 38 16 40C11 41 9 44 11 47C15 46 19 43 22 40" fill="#FBF8F3" stroke="#C69C6D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M45 34C53 28 58 30 58 35C54 36 51 38 48 40C53 41 55 44 53 47C49 46 45 43 42 40" fill="#FBF8F3" stroke="#C69C6D" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              <!-- Pine Sprig Crown -->
+              <path d="M32 14V8M32 11.5L28 8.5M32 11.5L36 8.5M32 13.5L27 11.5M32 13.5L37 11.5" stroke="#6B8E78" stroke-width="1.7" stroke-linecap="round" />
+              <!-- Cupid Head & Golden Curls -->
+              <circle cx="32" cy="23" r="8.5" fill="#F3C8A6" stroke="#FBF8F3" stroke-width="1.2" />
+              <path d="M24.2 20C24.8 15.4 29.4 14 32 14.5C34.6 14 39.2 15.4 39.8 20C37.6 18.5 34.8 18 32 18C29.2 18 26.4 18.5 24.2 20Z" fill="#C69C6D" />
+              <!-- Friendly Expression -->
+              <circle cx="29.2" cy="23.2" r="1.2" fill="#1E3A2F" />
+              <circle cx="34.8" cy="23.2" r="1.2" fill="#1E3A2F" />
+              <path d="M29.8 26.6C31 28 33 28 34.2 26.6" stroke="#C25E3E" stroke-width="1.6" stroke-linecap="round" />
+              <!-- Tunic & Terracotta Heart Arrow -->
+              <path d="M25 32.5H39L41 44.5H23L25 32.5Z" fill="#FBF8F3" />
+              <path d="M17 38.5L47.5 29" stroke="#C69C6D" stroke-width="1.8" stroke-linecap="round" />
+              <path d="M49 27.5C49 26.1 50.9 25.4 51.9 26.7C52.9 25.4 54.8 26.1 54.8 27.5C54.8 29.5 51.9 31.5 51.9 31.5C51.9 31.5 49 29.5 49 27.5Z" fill="#C25E3E" />
+            </svg>
+          </div>
+          <div>
+            <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-pine block leading-none">
+              Pineywoods
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.22em] text-sage font-semibold block mt-1">
+              Matchmaking
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-pine/85" aria-label="Primary Navigation">
+          <a href="#how-it-works" class="hover:text-terracotta transition-colors py-2">How It Works</a>
+          <a href="#meet-cupid" class="hover:text-terracotta transition-colors py-2">Meet Cupid</a>
+          <a href="#service-area" class="hover:text-terracotta transition-colors py-2">East Texas Towns</a>
+          <a href="https://www.pineywoodsmatchmaking.com/intake2" class="hover:text-terracotta transition-colors py-2">Intake Form</a>
+          <a href="#consultation" class="hover:text-terracotta transition-colors py-2">Consultation</a>
+        </nav>
+
+        <!-- Primary CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3">
+          <a href="https://www.pineywoodsmatchmaking.com/intake2" class="inline-flex items-center justify-center px-5 py-2.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white text-sm font-semibold shadow-sm transition-all">
+            Join Intake Form
+          </a>
+          <button
+            id="mobile-menu-btn"
+            type="button"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            class="md:hidden p-2.5 rounded-xl border border-pine/15 text-pine hover:bg-cream-dark transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobile-menu" class="hidden md:hidden pb-5 pt-2 border-t border-pine/10 space-y-2">
+        <a href="#how-it-works" class="block px-3 py-2.5 rounded-xl text-base font-medium text-pine hover:bg-cream-dark">How It Works</a>
+        <a href="#meet-cupid" class="block px-3 py-2.5 rounded-xl text-base font-medium text-pine hover:bg-cream-dark">Meet Pineywoods Cupid</a>
+        <a href="#service-area" class="block px-3 py-2.5 rounded-xl text-base font-medium text-pine hover:bg-cream-dark">East Texas Towns</a>
+        <a href="https://www.pineywoodsmatchmaking.com/intake2" class="block px-3 py-2.5 rounded-xl text-base font-semibold text-terracotta hover:bg-cream-dark">Singles Intake Form</a>
+        <a href="#consultation" class="block px-3 py-2.5 rounded-xl text-base font-medium text-pine hover:bg-cream-dark">Request Consultation</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION WITH PINEYWOODS CUPID SHOWCASE CARD
+    ========================================================== -->
+    <section class="relative overflow-hidden pine-dot-grid pt-14 pb-20 sm:pt-20 sm:pb-28 border-b border-pine/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column: Headline & Value Proposition -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sage-light border border-sage/30 text-pine text-xs sm:text-sm font-semibold">
+              <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+              Based in Palestine, TX &bull; Serving East Texas Singles
+            </div>
+
+            <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-pine leading-[1.14] tracking-tight">
+              Real Introductions Across the <span class="italic text-terracotta font-medium">Piney Woods</span>.
+            </h1>
+
+            <p class="text-lg sm:text-xl text-pine/80 leading-relaxed max-w-2xl">
+              Skip the endless swiping and empty profiles. Pineywoods Matchmaking offers thoughtful, confidential, human-guided introductions for sincere singles in Palestine and neighboring East Texas communities.
+            </p>
+
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="https://www.pineywoodsmatchmaking.com/intake2" class="inline-flex items-center justify-center px-7 py-4 rounded-xl bg-pine hover:bg-pine-light text-cream font-semibold text-base shadow-md transition-all">
+                Complete Singles Intake
+                <svg class="w-5 h-5 ml-2 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#consultation" class="inline-flex items-center justify-center px-6 py-4 rounded-xl bg-white/85 hover:bg-white border border-pine/15 text-pine font-semibold text-base transition-all">
+                Request Consultation
+              </a>
+              <a href="#how-it-works" class="inline-flex items-center justify-center px-5 py-4 rounded-xl text-pine/80 hover:text-terracotta font-semibold text-base transition-all">
+                See How It Works
+              </a>
+            </div>
+
+            <!-- Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-pine/10 max-w-lg">
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-pine">Private</p>
+                <p class="text-xs sm:text-sm text-pine/70">Discreet &amp; Personal</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-pine">Local</p>
+                <p class="text-xs sm:text-sm text-pine/70">East Texas Roots</p>
+              </div>
+              <div>
+                <p class="font-serif text-xl sm:text-2xl font-bold text-pine">Hand-Picked</p>
+                <p class="text-xs sm:text-sm text-pine/70">No Algorithms</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Pineywoods Cupid Hero Showcase Card -->
+          <div class="lg:col-span-5">
+            <div class="bg-pine text-cream rounded-3xl p-7 sm:p-9 shadow-xl relative overflow-hidden border border-gold/25">
+              <div class="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-sage/20 pointer-events-none"></div>
+              <div class="absolute -bottom-10 -left-10 w-32 h-32 rounded-full bg-terracotta/20 pointer-events-none"></div>
+
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-xs uppercase tracking-[0.2em] text-gold font-semibold">Pineywoods Cupid</span>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-cream/10 text-cream/90">Palestine, TX</span>
+              </div>
+
+              <!-- Featured Pineywoods Cupid Hero Illustration -->
+              <div class="rounded-2xl bg-cream text-pine p-4 mb-5 border border-gold/30 shadow-inner">
+                <svg class="w-full h-52 sm:h-56 mx-auto" viewBox="0 0 320 210" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pineywoods Cupid illustration with feathered wings, pine sprig crown, bow, and terracotta heart arrow">
+                  <circle cx="160" cy="106" r="82" fill="#E7EFEA" opacity="0.8" />
+                  <path d="M52 176C78 164 108 160 160 160C212 160 242 164 268 176" stroke="#6B8E78" stroke-width="2.5" stroke-linecap="round" />
+
+                  <!-- Left Pine Sprig -->
+                  <g stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M68 158C56 132 58 104 74 84" stroke="#1E3A2F" stroke-width="2" />
+                    <path d="M64 134L50 128M65 134L75 124" stroke="#6B8E78" stroke-width="2" />
+                    <path d="M62 114L48 106M63 114L75 104" stroke="#6B8E78" stroke-width="2" />
+                    <path d="M67 96L56 86M68 96L80 88" stroke="#6B8E78" stroke-width="2" />
+                  </g>
+
+                  <!-- Right Pine Sprig -->
+                  <g stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M252 158C264 132 262 104 246 84" stroke="#1E3A2F" stroke-width="2" />
+                    <path d="M256 134L270 128M255 134L245 124" stroke="#6B8E78" stroke-width="2" />
+                    <path d="M258 114L272 106M257 114L245 104" stroke="#6B8E78" stroke-width="2" />
+                    <path d="M253 96L264 86M252 96L240 88" stroke="#6B8E78" stroke-width="2" />
+                  </g>
+
+                  <!-- Feathered Wings -->
+                  <path d="M132 98C110 74 86 78 82 94C93 97 103 103 111 110C94 111 84 119 86 130C98 128 112 121 125 113" fill="#FFFFFF" stroke="#1E3A2F" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M126 105C109 94 97 95 92 100" stroke="#C69C6D" stroke-width="1.6" stroke-linecap="round" />
+
+                  <path d="M188 98C210 74 234 78 238 94C227 97 217 103 209 110C226 111 236 119 234 130C222 128 208 121 195 113" fill="#FFFFFF" stroke="#1E3A2F" stroke-width="2" stroke-linejoin="round" />
+                  <path d="M194 105C211 94 223 95 228 100" stroke="#C69C6D" stroke-width="1.6" stroke-linecap="round" />
+
+                  <!-- Tunic & Sash -->
+                  <path d="M140 102H180L188 148H132L140 102Z" fill="#1E3A2F" />
+                  <path d="M138 124H182" stroke="#C69C6D" stroke-width="4" stroke-linecap="round" />
+                  <circle cx="160" cy="124" r="4.5" fill="#C25E3E" />
+
+                  <!-- Arms & Bow -->
+                  <path d="M140 109C125 112 117 118 115 125" stroke="#F3C8A6" stroke-width="7" stroke-linecap="round" />
+                  <path d="M180 109C194 112 203 116 208 121" stroke="#F3C8A6" stroke-width="7" stroke-linecap="round" />
+                  <path d="M114 78C96 102 96 134 114 158" stroke="#C69C6D" stroke-width="4" stroke-linecap="round" fill="none" />
+                  <line x1="114" y1="78" x2="114" y2="158" stroke="#6B8E78" stroke-width="1.5" stroke-dasharray="3 2" />
+
+                  <!-- Heart-Tipped Arrow -->
+                  <line x1="100" y1="118" x2="216" y2="118" stroke="#1E3A2F" stroke-width="2.6" stroke-linecap="round" />
+                  <path d="M100 118L108 113M100 118L108 123" stroke="#C69C6D" stroke-width="2" stroke-linecap="round" />
+                  <path d="M218 114.5C218 111.4 222.2 109.8 224.6 112.5C227 109.8 231.2 111.4 231.2 114.5C231.2 118.8 224.6 123 224.6 123C224.6 123 218 118.8 218 114.5Z" fill="#C25E3E" stroke="#1E3A2F" stroke-width="1.4" />
+
+                  <!-- Head, Curls & Pine Accent -->
+                  <circle cx="160" cy="75" r="21" fill="#F3C8A6" stroke="#1E3A2F" stroke-width="2" />
+                  <path d="M139 71C138 58 148 50 160 51C172 50 182 58 181 71C177 65 169 62 160 62C151 62 143 65 139 71Z" fill="#C69C6D" stroke="#1E3A2F" stroke-width="1.6" />
+                  <circle cx="143" cy="67" r="5" fill="#C69C6D" />
+                  <circle cx="177" cy="67" r="5" fill="#C69C6D" />
+                  <path d="M160 51L153 41M160 51L167 41M160 51V39" stroke="#6B8E78" stroke-width="2.2" stroke-linecap="round" />
+                  <circle cx="152.5" cy="76" r="2.2" fill="#1E3A2F" />
+                  <circle cx="167.5" cy="76" r="2.2" fill="#1E3A2F" />
+                  <ellipse cx="148" cy="80.5" rx="3.2" ry="1.8" fill="#C25E3E" opacity="0.45" />
+                  <ellipse cx="172" cy="80.5" rx="3.2" ry="1.8" fill="#C25E3E" opacity="0.45" />
+                  <path d="M154.5 83.5C157.2 87 162.8 87 165.5 83.5" stroke="#C25E3E" stroke-width="2.2" stroke-linecap="round" />
+                </svg>
+              </div>
+
+              <h2 class="font-serif text-xl sm:text-2xl font-semibold leading-snug">
+                “Aiming straight for genuine East Texas connections.”
+              </h2>
+              <p class="text-cream/80 mt-2.5 text-sm leading-relaxed">
+                Thoughtful, confidential introductions rooted in Palestine and the Piney Woods—never left to chance or endless swiping.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW IT WORKS (3 STEPS)
+    ========================================================== -->
+    <section id="how-it-works" class="py-20 sm:py-24 bg-white border-b border-pine/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-14">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-bold">Simple &amp; Personal</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine mt-2">
+            How Pineywoods Matchmaking Works
+          </h2>
+          <p class="text-pine/75 mt-3 text-base sm:text-lg">
+            A calm, respectful process designed around real conversation and compatibility.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-cream rounded-2xl p-8 border border-pine/10 shadow-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-terracotta text-white font-serif font-bold text-lg mb-5">
+              1
+            </span>
+            <h3 class="font-serif text-xl font-bold text-pine mb-3">Private Consultation</h3>
+            <p class="text-pine/75 text-sm sm:text-base leading-relaxed">
+              Share your story and what matters most in a partner. We follow up confidentially to get to know your goals, values, and lifestyle.
+            </p>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-8 border border-pine/10 shadow-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-terracotta text-white font-serif font-bold text-lg mb-5">
+              2
+            </span>
+            <h3 class="font-serif text-xl font-bold text-pine mb-3">Thoughtful Matchmaking</h3>
+            <p class="text-pine/75 text-sm sm:text-base leading-relaxed">
+              We look beyond surface filters across East Texas—considering shared values, intentions, and everyday compatibility before suggesting an introduction.
+            </p>
+          </div>
+
+          <div class="bg-cream rounded-2xl p-8 border border-pine/10 shadow-sm">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-terracotta text-white font-serif font-bold text-lg mb-5">
+              3
+            </span>
+            <h3 class="font-serif text-xl font-bold text-pine mb-3">Warm Introductions</h3>
+            <p class="text-pine/75 text-sm sm:text-base leading-relaxed">
+              When both sides feel good about a match, we coordinate a comfortable first meeting over coffee or dinner—with personal support along the way.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         DEDICATED PINEYWOODS CUPID SECTION
+    ========================================================== -->
+    <section id="meet-cupid" class="py-20 sm:py-24 bg-cream border-b border-pine/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+          <!-- Dedicated Pineywoods Cupid Illustration Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-white border border-pine/15 p-7 sm:p-8 shadow-md">
+              <svg class="w-full h-64 mx-auto" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dedicated Pineywoods Cupid illustration surrounded by East Texas pines and a terracotta heart arrow">
+                <rect x="20" y="16" width="280" height="208" rx="24" fill="#E7EFEA" />
+                <path d="M20 186C85 172 145 174 205 184C245 190 276 184 300 176V200C300 213.255 289.255 224 276 224H44C30.7452 224 20 213.255 20 200V186Z" fill="#1E3A2F" opacity="0.12" />
+
+                <!-- Background Pine Trees -->
+                <path d="M58 176L44 146H53L41 120H51L42 98H74L65 120H75L63 146H72L58 176Z" fill="#6B8E78" opacity="0.55" />
+                <path d="M262 176L248 146H257L245 120H255L246 98H278L269 120H279L267 146H276L262 176Z" fill="#6B8E78" opacity="0.55" />
+
+                <!-- Wings -->
+                <path d="M132 114C108 86 80 90 76 108C89 112 100 118 110 126C91 128 80 137 83 149C97 147 112 139 126 130" fill="#FBF8F3" stroke="#1E3A2F" stroke-width="2" stroke-linejoin="round" />
+                <path d="M188 114C212 86 240 90 244 108C231 112 220 118 210 126C229 128 240 137 237 149C223 147 208 139 194 130" fill="#FBF8F3" stroke="#1E3A2F" stroke-width="2" stroke-linejoin="round" />
+
+                <!-- Pine Garland Accent -->
+                <path d="M136 118C152 126 168 126 184 118" stroke="#6B8E78" stroke-width="3" stroke-linecap="round" />
+                <circle cx="146" cy="122" r="3" fill="#1E3A2F" />
+                <circle cx="174" cy="122" r="3" fill="#1E3A2F" />
+
+                <!-- Tunic -->
+                <path d="M140 118H180L189 166H131L140 118Z" fill="#1E3A2F" />
+                <path d="M137 141H183" stroke="#C69C6D" stroke-width="4" stroke-linecap="round" />
+                <path d="M156 141C156 138.5 159.5 137.2 161 139.2C162.5 137.2 166 138.5 166 141C166 144.2 161 147 161 147C161 147 156 144.2 156 141Z" fill="#C25E3E" />
+
+                <!-- Arms, Bow & Heart Arrow -->
+                <path d="M140 125C124 128 115 134 112 142" stroke="#F3C8A6" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M180 125C195 128 205 133 211 139" stroke="#F3C8A6" stroke-width="7.5" stroke-linecap="round" />
+                <path d="M112 92C92 118 92 152 112 178" stroke="#C69C6D" stroke-width="4.2" stroke-linecap="round" fill="none" />
+                <line x1="112" y1="92" x2="112" y2="178" stroke="#1E3A2F" stroke-width="1.4" stroke-dasharray="3 2" />
+                <line x1="96" y1="135" x2="220" y2="135" stroke="#1E3A2F" stroke-width="2.6" stroke-linecap="round" />
+                <path d="M96 135L105 129M96 135L105 141" stroke="#C69C6D" stroke-width="2" stroke-linecap="round" />
+                <path d="M222 131C222 127.6 226.8 125.8 229.5 128.8C232.2 125.8 237 127.6 237 131C237 135.8 229.5 140.5 229.5 140.5C229.5 140.5 222 135.8 222 131Z" fill="#C25E3E" stroke="#1E3A2F" stroke-width="1.5" />
+
+                <!-- Head & Curls -->
+                <circle cx="160" cy="87" r="22" fill="#F3C8A6" stroke="#1E3A2F" stroke-width="2" />
+                <path d="M138 82C137 68 148 59 160 60C172 59 183 68 182 82C177 76 169 73 160 73C151 73 143 76 138 82Z" fill="#C69C6D" stroke="#1E3A2F" stroke-width="1.6" />
+                <path d="M160 60L152 48M160 60L168 48M160 60V46" stroke="#6B8E78" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="152" cy="88" r="2.3" fill="#1E3A2F" />
+                <circle cx="168" cy="88" r="2.3" fill="#1E3A2F" />
+                <path d="M154 95.5C157 99.2 163 99.2 166 95.5" stroke="#C25E3E" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+              <p class="text-center text-xs uppercase tracking-[0.2em] text-sage font-bold mt-4">
+                Pineywoods Cupid &bull; East Texas Matchmaker Mascot
+              </p>
+            </div>
+          </div>
+
+          <!-- Story & Small-Town Connection -->
+          <div class="lg:col-span-7 space-y-6">
+            <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-bold">Meet Pineywoods Cupid</span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine leading-tight">
+              Rooted in East Texas Values &amp; Neighborly Care
+            </h2>
+            <p class="text-pine/80 text-base sm:text-lg leading-relaxed">
+              <strong>Pineywoods Cupid</strong> embodies our welcoming, small-town approach to helping singles find lasting companionship across the Piney Woods. Whether you’re building a life in Palestine, Tyler, Longview, Athens, Jacksonville, Lufkin, or Nacogdoches, finding someone who truly shares your pace and priorities shouldn’t feel like a chore.
+            </p>
+            <p class="text-pine/75 text-base leading-relaxed">
+              We value discretion, sincerity, and real-world chemistry—giving local singles a trusted, private alternative to crowded dating apps.
+            </p>
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="https://www.pineywoodsmatchmaking.com/intake2" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-sm sm:text-base transition-all shadow-sm">
+                Open Singles Intake Form
+              </a>
+              <a href="#consultation" class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white hover:bg-cream-dark border border-pine/15 text-pine font-semibold text-sm sm:text-base transition-all">
+                Start Your Private Consultation
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         EAST TEXAS TOWNS SERVED
+    ========================================================== -->
+    <section id="service-area" class="py-20 sm:py-24 bg-white border-b border-pine/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mx-auto text-center mb-12">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-bold">Local Matchmaking Network</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine mt-2">
+            Serving Palestine &amp; East Texas Towns
+          </h2>
+          <p class="text-pine/75 mt-3 text-base sm:text-lg">
+            Centered in Palestine, TX and connecting thoughtful singles across the surrounding Piney Woods.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-cream border border-pine/15 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Palestine</p>
+            <p class="text-xs text-sage font-semibold mt-0.5">Home Base &bull; Anderson Co.</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Tyler</p>
+            <p class="text-xs text-pine/65 mt-0.5">Smith County</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Longview</p>
+            <p class="text-xs text-pine/65 mt-0.5">Gregg County</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Athens</p>
+            <p class="text-xs text-pine/65 mt-0.5">Henderson County</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Jacksonville</p>
+            <p class="text-xs text-pine/65 mt-0.5">Cherokee County</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Lufkin</p>
+            <p class="text-xs text-pine/65 mt-0.5">Angelina County</p>
+          </div>
+          <div class="rounded-2xl bg-cream border border-pine/10 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Nacogdoches</p>
+            <p class="text-xs text-pine/65 mt-0.5">Nacogdoches County</p>
+          </div>
+          <div class="rounded-2xl bg-sage-light border border-sage/30 px-5 py-4 text-center">
+            <p class="font-serif font-bold text-pine text-lg">Nearby Towns</p>
+            <p class="text-xs text-pine/75 mt-0.5">Across the Piney Woods</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         NETLIFY CONSULTATION FORM SECTION
+    ========================================================== -->
+    <section id="consultation" class="py-20 sm:py-24 bg-cream">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-10">
+          <span class="text-xs uppercase tracking-[0.22em] text-terracotta font-bold">Confidential Inquiry</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-pine mt-2">
+            Request Your Private Consultation
+          </h2>
+          <p class="text-pine/75 mt-3 text-base sm:text-lg">
+            Tell us a little about yourself and your East Texas town. Every inquiry is handled privately.
+          </p>
+          <p class="mt-3 text-sm text-pine/80">
+            Ready to share full matching details right away?
+            <a href="https://www.pineywoodsmatchmaking.com/intake2" class="font-semibold text-terracotta underline underline-offset-4 hover:text-terracotta-hover">
+              Go to the full Singles Intake Form &rarr;
+            </a>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-7 sm:p-11 shadow-lg border border-pine/10">
+          <!-- Native Netlify Form: Do NOT call event.preventDefault() on valid POST submission -->
+          <form
+            id="consultation-form"
+            name="consultation"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="space-y-6"
+          >
+            <!-- Required Netlify Form Identifier -->
+            <input type="hidden" name="form-name" value="consultation" />
+
+            <!-- Spam Honeypot Field -->
+            <div class="hidden" aria-hidden="true">
+              <label for="botField">Leave this field empty</label>
+              <input type="text" id="botField" name="bot-field" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <!-- First Name & Last Name -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="firstName" class="block text-sm font-semibold text-pine mb-2">
+                  First Name <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="firstName"
+                  name="firstName"
+                  required
+                  autocomplete="given-name"
+                  placeholder="e.g., Sarah or Thomas"
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine placeholder:text-pine/40 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="lastName" class="block text-sm font-semibold text-pine mb-2">
+                  Last Name <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="lastName"
+                  name="lastName"
+                  required
+                  autocomplete="family-name"
+                  placeholder="Your last name"
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine placeholder:text-pine/40 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Email & Phone -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="email" class="block text-sm font-semibold text-pine mb-2">
+                  Email Address <span class="text-terracotta">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  required
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine placeholder:text-pine/40 transition-all"
+                />
+              </div>
+
+              <div>
+                <label for="phone" class="block text-sm font-semibold text-pine mb-2">
+                  Phone Number <span class="text-pine/55 font-normal">(Optional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autocomplete="tel"
+                  placeholder="(903) 555-0194"
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine placeholder:text-pine/40 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- Town & Relationship Goal -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div>
+                <label for="town" class="block text-sm font-semibold text-pine mb-2">
+                  East Texas Town <span class="text-terracotta">*</span>
+                </label>
+                <select
+                  id="town"
+                  name="town"
+                  required
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine transition-all"
+                >
+                  <option value="" disabled selected>Select your town...</option>
+                  <option value="Palestine">Palestine, TX</option>
+                  <option value="Tyler">Tyler, TX</option>
+                  <option value="Longview">Longview, TX</option>
+                  <option value="Athens">Athens, TX</option>
+                  <option value="Jacksonville">Jacksonville, TX</option>
+                  <option value="Lufkin">Lufkin, TX</option>
+                  <option value="Nacogdoches">Nacogdoches, TX</option>
+                  <option value="Other East Texas Town">Other East Texas Town</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="relationshipGoal" class="block text-sm font-semibold text-pine mb-2">
+                  What You’re Looking For
+                </label>
+                <select
+                  id="relationshipGoal"
+                  name="relationshipGoal"
+                  class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine transition-all"
+                >
+                  <option value="" selected>Choose a preference...</option>
+                  <option value="Long-Term Relationship">Long-Term Relationship</option>
+                  <option value="Marriage-Minded Match">Marriage-Minded Match</option>
+                  <option value="Intentional Local Dating">Intentional Local Dating</option>
+                  <option value="Initial Consultation">Initial Consultation</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Message -->
+            <div>
+              <label for="message" class="block text-sm font-semibold text-pine mb-2">
+                Tell us a little about what you're looking for <span class="text-terracotta">*</span>
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                required
+                placeholder="Share a little about your lifestyle, values, and the kind of partner you hope to meet..."
+                class="form-control w-full px-4 py-3.5 rounded-xl bg-cream/60 border border-pine/20 text-pine placeholder:text-pine/40 transition-all"
+              ></textarea>
+            </div>
+
+            <!-- Validation Status Message (shown only if required fields are incomplete) -->
+            <div id="form-validation-note" class="hidden rounded-2xl bg-terracotta/10 border border-terracotta/30 p-4 text-sm text-pine font-medium" role="alert">
+              Please complete all required fields marked with <span class="text-terracotta">*</span> before submitting.
+            </div>
+
+            <!-- Submit Button & Privacy Assurance -->
+            <div class="pt-2 space-y-4">
+              <button
+                type="submit"
+                class="w-full py-4 px-6 rounded-xl bg-terracotta hover:bg-terracotta-hover text-white font-semibold text-base sm:text-lg shadow-md hover:shadow-lg transition-all cursor-pointer"
+              >
+                Request Consultation
+              </button>
+              <p class="text-xs text-center text-pine/65 flex items-center justify-center gap-1.5">
+                <svg class="w-4 h-4 text-sage flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                </svg>
+                Your information stays strictly confidential with Pineywoods Matchmaking.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="bg-pine-dark text-cream/80 py-14 border-t border-cream/10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-cream/10">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <svg class="w-6 h-6 text-gold flex-shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M19 34C11 28 6 30 6 35C10 36 13 38 16 40C11 41 9 44 11 47C15 46 19 43 22 40" fill="#FBF8F3" stroke="#C69C6D" stroke-width="1.8" />
+              <path d="M45 34C53 28 58 30 58 35C54 36 51 38 48 40C53 41 55 44 53 47C49 46 45 43 42 40" fill="#FBF8F3" stroke="#C69C6D" stroke-width="1.8" />
+              <circle cx="32" cy="23" r="8.5" fill="#F3C8A6" />
+              <path d="M25 32.5H39L41 44.5H23L25 32.5Z" fill="#FBF8F3" />
+              <path d="M49 27.5C49 26.1 50.9 25.4 51.9 26.7C52.9 25.4 54.8 26.1 54.8 27.5C54.8 29.5 51.9 31.5 51.9 31.5C51.9 31.5 49 29.5 49 27.5Z" fill="#C25E3E" />
+            </svg>
+            <span class="font-serif text-2xl font-bold text-cream block">Pineywoods Matchmaking</span>
+          </div>
+          <p class="text-sm text-gold mt-1">Palestine, Texas &bull; East Texas</p>
+          <p class="text-sm text-cream/70 mt-4 leading-relaxed">
+            Personal, confidential matchmaking connecting East Texas singles with care and discretion.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">East Texas Coverage</h3>
+          <p class="text-sm text-cream/75 leading-relaxed">
+            Palestine &bull; Tyler &bull; Longview &bull; Athens &bull; Jacksonville &bull; Lufkin &bull; Nacogdoches &bull; Surrounding Piney Woods Towns
+          </p>
+        </div>
+
+        <div>
+          <h3 class="text-xs uppercase tracking-[0.2em] text-gold font-bold mb-4">Explore</h3>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#how-it-works" class="hover:text-gold transition-colors">How It Works</a></li>
+            <li><a href="#meet-cupid" class="hover:text-gold transition-colors">Meet Pineywoods Cupid</a></li>
+            <li><a href="#service-area" class="hover:text-gold transition-colors">East Texas Towns</a></li>
+            <li><a href="https://www.pineywoodsmatchmaking.com/intake2" class="hover:text-gold transition-colors">Singles Intake Form</a></li>
+            <li><a href="#consultation" class="hover:text-gold transition-colors">Request Consultation</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-cream/60">
+        <p>&copy; <span id="current-year"></span> Pineywoods Matchmaking. All rights reserved.</p>
+        <p>Private East Texas matchmaking &mdash; no public swiping or feeds.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Clean UI Script: Mobile Drawer, Copyright Year & Lightweight Required Field Check -->
+  <script>
+    (function () {
+      var yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      var menuBtn = document.getElementById('mobile-menu-btn');
+      var mobileMenu = document.getElementById('mobile-menu');
+      if (menuBtn && mobileMenu) {
+        menuBtn.addEventListener('click', function () {
+          var willOpen = mobileMenu.classList.contains('hidden');
+          mobileMenu.classList.toggle('hidden');
+          menuBtn.setAttribute('aria-expanded', String(willOpen));
+        });
+
+        var navLinks = mobileMenu.querySelectorAll('a');
+        navLinks.forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            menuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+      }
+
+      // Lightweight validation check without blocking native Netlify POST submission
+      var formEl = document.getElementById('consultation-form');
+      var validationNote = document.getElementById('form-validation-note');
+      if (formEl) {
+        formEl.addEventListener('submit', function (event) {
+          if (!formEl.checkValidity()) {
+            event.preventDefault();
+            if (validationNote) {
+              validationNote.classList.remove('hidden');
+            }
+            var firstInvalid = formEl.querySelector(':invalid');
+            if (firstInvalid && typeof firstInvalid.focus === 'function') {
+              firstInvalid.focus();
+            }
+          } else if (validationNote) {
+            validationNote.classList.add('hidden');
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
